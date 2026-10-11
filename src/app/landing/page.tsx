@@ -1,146 +1,110 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Clock3, MapPin, ShieldCheck, Star } from "lucide-react";
+import Link from "next/link";
 
-const pizzas = [
+const features = [
   {
-    name: "Paneer Supreme",
-    description: "Paneer, capsicum, onion and delicious cheese.",
-    price: 249,
-    emoji: "🍕",
+    icon: "🍕",
+    title: "Fresh Pizza",
+    description: "Freshly prepared pizzas with delicious toppings.",
   },
   {
-    name: "Farmhouse",
-    description: "Fresh vegetables with creamy cheese.",
-    price: 229,
-    emoji: "🍕",
+    icon: "🧀",
+    title: "Your Own Recipe",
+    description: "Choose your base, sauce, cheese and vegetables.",
   },
   {
-    name: "Cheese Burst",
-    description: "Extra cheese for the ultimate cheese lover.",
-    price: 279,
-    emoji: "🧀",
+    icon: "🚚",
+    title: "Easy Ordering",
+    description: "Choose your pizza and review your order easily.",
   },
 ];
 
-function Landing() {
+export default function LandingPage() {
   return (
-    <div className="page">
-      <header className="navbar">
-        <Link to="/" className="brand">
-          Your Store
+    <main className="min-h-screen bg-orange-50 text-gray-900">
+      <nav className="flex items-center justify-between px-6 py-5 md:px-12">
+        <Link href="/landing" className="text-2xl font-extrabold text-orange-600">
+          PizzaHub 🍕
         </Link>
 
-        <nav className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/shop">Menu</Link>
-          <Link to="/auth">Login</Link>
-        </nav>
-      </header>
+        <Link
+          href="/dashboard"
+          className="rounded-full bg-orange-600 px-5 py-2.5 font-semibold text-white transition hover:bg-orange-700"
+        >
+          Order Now
+        </Link>
+      </nav>
 
-      <main>
-        <section className="hero">
-          <div className="hero-content">
-            <span className="eyebrow">FRESH • HOT • CUSTOM</span>
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:px-12 md:py-24">
+        <div>
+          <p className="mb-4 font-bold uppercase tracking-widest text-orange-600">
+            Welcome to PizzaHub
+          </p>
 
-            <h1>
-              Your Pizza,
-              <br />
-              Your Way.
-            </h1>
+          <h1 className="text-5xl font-black leading-tight md:text-7xl">
+            Your Pizza.
+            <span className="block text-orange-600">Your Way.</span>
+          </h1>
 
-            <p>
-              Choose your base, sauce, cheese and favourite vegetables.
-              Build your perfect pizza and order it in a few clicks.
-            </p>
+          <p className="mt-6 max-w-lg text-lg leading-8 text-gray-600">
+            Discover your favourite flavours or create a pizza that matches
+            your taste.
+          </p>
 
-            <div className="hero-actions">
-              <Link to="/shop" className="btn btn-primary">
-                Order Now
-                <ArrowRight size={18} />
-              </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/dashboard"
+              className="rounded-xl bg-orange-600 px-7 py-3.5 font-bold text-white shadow-lg transition hover:bg-orange-700"
+            >
+              Explore Menu →
+            </Link>
 
-              <Link to="/auth" className="btn btn-secondary">
-                Create Account
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-pizza">
-            <div className="pizza-circle">🍕</div>
-            <div className="floating-card">
-              <Star size={16} />
-              <span>Freshly made</span>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">OUR MENU</span>
-              <h2>Popular Pizzas</h2>
-            </div>
-
-            <Link to="/shop" className="text-link">
-              View all <ArrowRight size={16} />
+            <Link
+              href="/ordering"
+              className="rounded-xl border border-orange-300 bg-white px-7 py-3.5 font-bold text-orange-700 transition hover:bg-orange-100"
+            >
+              Build Your Pizza
             </Link>
           </div>
+        </div>
 
-          <div className="pizza-grid">
-            {pizzas.map((pizza) => (
-              <article className="pizza-card" key={pizza.name}>
-                <div className="pizza-image">{pizza.emoji}</div>
+        <div className="flex min-h-80 items-center justify-center rounded-3xl bg-linear-to-br from-orange-200 via-orange-100 to-yellow-100 p-8">
+          <div className="text-center">
+            <div className="text-9xl" role="img" aria-label="Pizza">
+              🍕
+            </div>
+            <p className="mt-5 text-xl font-bold text-orange-800">
+              Made for your cravings
+            </p>
+          </div>
+        </div>
+      </section>
 
-                <div className="pizza-card-body">
-                  <h3>{pizza.name}</h3>
-                  <p>{pizza.description}</p>
+      <section className="bg-white px-6 py-16 md:px-12">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-center text-3xl font-extrabold md:text-4xl">
+            Why choose PizzaHub?
+          </h2>
 
-                  <div className="card-bottom">
-                    <strong>₹{pizza.price}</strong>
-
-                    <Link to="/shop" className="small-btn">
-                      Order
-                    </Link>
-                  </div>
-                </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {features.map((feature) => (
+              <article
+                key={feature.title}
+                className="rounded-2xl border border-orange-100 p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="text-4xl">{feature.icon}</div>
+                <h3 className="mt-4 text-xl font-bold">{feature.title}</h3>
+                <p className="mt-2 leading-7 text-gray-600">
+                  {feature.description}
+                </p>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="features">
-          <div className="feature-card">
-            <Clock3 size={24} />
-            <div>
-              <h3>Quick Delivery</h3>
-              <p>Fresh pizza delivered to your door.</p>
-            </div>
-          </div>
-
-          <div className="feature-card">
-            <ShieldCheck size={24} />
-            <div>
-              <h3>Secure Payment</h3>
-              <p>Safe checkout powered by Razorpay.</p>
-            </div>
-          </div>
-
-          <div className="feature-card">
-            <MapPin size={24} />
-            <div>
-              <h3>Easy Ordering</h3>
-              <p>Build and track your order easily.</p>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <strong>Your Store</strong>
-        <span>Fresh pizza. Your choice.</span>
+      <footer className="px-6 py-6 text-center text-sm text-gray-500">
+        © {new Date().getFullYear()} PizzaHub. Made with ❤️ for pizza lovers.
       </footer>
-    </div>
+    </main>
   );
 }
-
-export default Landing;
